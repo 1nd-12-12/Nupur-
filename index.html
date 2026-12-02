@@ -1,802 +1,556 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffdc70">
-<title>Nupur Pandey | Devi Ji 🐣🛐</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#fff4c9">
+<title>Nupur Pandey | Devi Ji 🐣</title>
 
 <style>
-:root{
- --yellow:#ffda65;
- --gold:#bd881b;
- --dark:#50370b;
- --cream:#fffbed;
- --white:#fff;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap');
+
+:root {
+  --yellow:#ffd95b;
+  --gold:#d6a72d;
+  --cream:#fff9e9;
+  --ink:#392d18;
+  --pink:#ffb9bd;
 }
+
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- background:var(--cream);
- color:var(--dark);
- font-family:'DM Sans',sans-serif;
- overflow-x:hidden;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
 }
-button{font-family:inherit;cursor:pointer}
-::selection{background:#ffe18a;color:#573c09}
+button{font:inherit;cursor:pointer}
+section{padding:90px 7%;position:relative}
+h1,h2,h3{font-family:'Playfair Display',serif}
+p{line-height:1.8;color:#756443}
+.gold{color:#d4a62f}
+.eyebrow{
+  letter-spacing:4px;font-size:11px;font-weight:800;
+  color:#bd922c;margin-bottom:16px;
+}
+.heading{
+  font-size:clamp(36px,7vw,65px);
+  line-height:1.1;margin-bottom:18px;
+}
+.subheading{max-width:550px;margin:0 auto 40px}
+.center{text-align:center}
+.pill{
+  display:inline-block;padding:10px 18px;border-radius:40px;
+  background:#fff0bd;color:#80621e;font-size:12px;
+  font-weight:800;letter-spacing:1px;
+}
+.btn{
+  border:0;border-radius:50px;padding:16px 27px;
+  background:linear-gradient(135deg,#ffe58a,#f4c33f);
+  color:#513b0d;font-weight:800;
+  box-shadow:0 10px 25px #d7a92d33;
+  transition:.25s;
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 14px 30px #d7a92d55}
+.btn:active{transform:scale(.96)}
+.soft-card{
+  background:#fffdf5;border:1px solid #f5e5b6;
+  border-radius:25px;padding:30px;
+  box-shadow:0 15px 45px #a8872b12;
+}
+.floating{
+  position:fixed;bottom:-40px;z-index:1;pointer-events:none;
+  animation:floatUp 9s linear infinite;opacity:.45;
+}
+@keyframes floatUp{
+  to{transform:translateY(-115vh) rotate(35deg);opacity:0}
+}
 
-/* INTRO SCREEN */
+/* INTRO */
 #intro{
- position:fixed;inset:0;z-index:1000;
- background:linear-gradient(140deg,#ffe89b,#ffd04b);
- display:flex;align-items:center;
- justify-content:center;text-align:center;
- flex-direction:column;
- transition:opacity .8s,visibility .8s;
+  position:fixed;inset:0;z-index:1000;
+  display:flex;align-items:center;justify-content:center;
+  padding:25px;text-align:center;
+  background:
+  radial-gradient(circle at 20% 20%,#fff 0,transparent 35%),
+  linear-gradient(145deg,#fff8dc,#ffe58d,#fff4ce);
+  transition:opacity .8s,visibility .8s;
 }
-#intro.hide{opacity:0;visibility:hidden}
-.intro-chick{font-size:75px;animation:hop 1.2s infinite}
-#intro h1{
- font:700 clamp(35px,9vw,65px) 'Playfair Display';
- margin:15px 0;color:#684600;
-}
-#intro p{font-size:12px;letter-spacing:2px}
-.intro-btn{
- border:0;background:#684600;color:white;
- padding:15px 32px;border-radius:40px;
- margin-top:25px;font-weight:700;
- box-shadow:0 8px 20px #67440030;
-}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-box{max-width:600px;animation:appear 1s ease}
+.chick{font-size:65px;display:block;margin-bottom:20px;animation:bob 2s infinite}
+.intro-title{font-size:clamp(48px,10vw,85px);line-height:1.05;margin-bottom:20px}
+.intro-title span{color:#d2a32c;font-style:italic}
+.intro-box p{margin:15px auto 28px}
+.intro-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@keyframes bob{50%{transform:translateY(-12px) rotate(5deg)}}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
 
-/* MUSIC PLAYER */
-.music{
- position:fixed;top:15px;right:15px;z-index:50;
- background:#fffdf0ed;border:1px solid #e9c65c;
- padding:11px 16px;border-radius:40px;
- color:#76500b;font-size:11px;font-weight:700;
- box-shadow:0 5px 20px #0001;
+/* MUSIC */
+.music-btn{
+  position:fixed;right:18px;top:18px;z-index:900;
+  background:#fff;border:1px solid #efdda5;
+  border-radius:40px;padding:12px 17px;
+  color:#72551b;font-weight:800;font-size:12px;
+  box-shadow:0 6px 20px #8b6b2420;
 }
-.music.playing{background:#664800;color:white}
 
 /* HERO */
 .hero{
- min-height:100svh;
- position:relative;overflow:hidden;
- display:flex;align-items:center;justify-content:center;
- text-align:center;padding:85px 20px 60px;
- background:
- radial-gradient(ellipse at 50% 45%,#fff9da 0%,transparent 55%),
- linear-gradient(150deg,#ffeaa4,#ffd15a);
+  min-height:100svh;display:flex;align-items:center;
+  justify-content:center;text-align:center;
+  padding:100px 20px 80px;
+  background:
+  radial-gradient(circle at 10% 15%,#fff 0,transparent 30%),
+  radial-gradient(circle at 90% 80%,#ffe6a0 0,transparent 35%);
 }
-.hero:after{
- content:"";position:absolute;
- width:340px;height:340px;border-radius:50%;
- border:1px solid #ffffffa8;
- box-shadow:0 0 0 30px #ffffff20,
- 0 0 0 65px #ffffff16,0 0 0 100px #ffffff10;
-}
-.hero-content{position:relative;z-index:2}
-.top-label{
- font-size:10px;letter-spacing:5px;
- font-weight:800;color:#9b711a;
-}
-.big-chick{
- font-size:65px;display:block;
- margin:25px 0 10px;animation:hop 2s infinite;
-}
-@keyframes hop{
- 0%,100%{transform:translateY(0) rotate(0)}
- 50%{transform:translateY(-13px) rotate(7deg)}
-}
+.hero-content{max-width:850px}
 .hero h1{
- font:700 clamp(54px,13vw,115px)/.95 'Playfair Display';
- letter-spacing:-3px;color:#694500;margin:20px 0;
+  font-size:clamp(55px,12vw,115px);
+  line-height:.98;letter-spacing:-3px;
+  margin:24px 0;color:#493816;
 }
-.hero h1 span{
- display:block;font-style:italic;color:#fff;
- text-shadow:2px 4px 0 #e9b83d;
-}
-.subtitle{
- font-size:14px;line-height:2;
- max-width:340px;margin:22px auto;color:#76571d;
-}
-.signature{
- font:700 23px 'Dancing Script';
- color:#a77810;margin-top:15px;
-}
-.btn{
- display:inline-flex;align-items:center;justify-content:center;
- padding:15px 27px;border:0;border-radius:40px;
- background:#634400;color:#fff;text-decoration:none;
- font-size:11px;letter-spacing:1px;font-weight:800;
- box-shadow:0 10px 25px #72501532;transition:.3s;
-}
-.btn:hover{transform:translateY(-4px)}
-.scroll{
- position:absolute;bottom:23px;left:50%;
- transform:translateX(-50%);
- font-size:10px;letter-spacing:3px;color:#896315;
-}
+.hero h1 span{display:block;color:#d5a52f;font-style:italic}
+.hero p{font-size:17px;max-width:550px;margin:0 auto 25px}
+.hero .chick{font-size:48px}
+.scroll-note{margin-top:65px;font-size:11px;letter-spacing:3px;color:#aa8a48}
 
-/* COMMON SECTION */
-section{padding:85px 20px;position:relative}
-.container{max-width:1050px;margin:auto}
-.heading{text-align:center;margin-bottom:40px}
-.tag{
- font-size:10px;letter-spacing:4px;
- font-weight:800;color:#bd8c21;
+/* CONTENT */
+.chapter{text-align:center}
+.chapter-number{
+  font-size:11px;letter-spacing:4px;font-weight:800;
+  color:#c49b38;margin-bottom:20px;
 }
-.heading h2{
- font:600 clamp(36px,8vw,58px) 'Playfair Display';
- margin:15px 0;color:#654400;
-}
-.heading h2 em{color:#c18a16}
-.heading p{font-size:13px;color:#927b4d;line-height:2}
+.sunshine-card{max-width:750px;margin:35px auto 0}
+.sunflower{font-size:50px;margin-bottom:15px}
+.sunshine-card h3{font-size:29px;margin-bottom:12px}
+.sunshine-card p{max-width:580px;margin:auto}
 
-/* ABOUT */
-.about-section{background:#fffdf4}
-.about-card{
- max-width:750px;margin:auto;padding:45px 27px;
- text-align:center;background:#fff8dc;
- border:1px solid #f3e0a7;border-radius:30px;
- box-shadow:0 20px 55px #8c641414;
-}
-.about-card .symbol{font-size:45px}
-.about-card h3{
- font:italic 600 33px 'Playfair Display';
- margin:18px 0;color:#79550c;
-}
-.about-card p{
- font-size:14px;line-height:2.2;color:#806c45;
-}
-.gold{color:#bd8510;font-weight:800}
-
-/* PHOTO GALLERY */
-.gallery-section{
- background:linear-gradient(180deg,#ffefc1,#fff9e8);
-}
+/* GALLERY */
 .gallery{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:17px;max-width:850px;margin:auto;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;max-width:900px;margin:40px auto;
 }
-.memory{
- padding:8px 8px 16px;background:white;
- border-radius:19px;
- box-shadow:0 10px 30px #805c1619;
- transition:.4s;
+.photo-card{
+  background:#fff;border-radius:22px;padding:12px;
+  box-shadow:0 12px 35px #96752a17;
+  transform:rotate(-1deg);transition:.3s;
 }
-.memory:hover{transform:translateY(-8px) rotate(-1deg)}
-.memory img{
- width:100%;height:220px;
- object-fit:cover;border-radius:13px;display:block;
+.photo-card:nth-child(even){transform:rotate(1deg)}
+.photo-card:hover{transform:translateY(-8px) rotate(0)}
+.photo-card img{
+  width:100%;height:330px;object-fit:cover;
+  border-radius:15px;display:block;background:#fff0c5;
 }
-.memory p{
- padding:13px 3px 0;text-align:center;
- font:600 16px 'Playfair Display';color:#77530e;
-}
-.memory small{
- display:block;font-size:10px;
- color:#b3975b;margin-top:5px;
-}
-.memory:nth-child(5){
- grid-column:1/-1;max-width:500px;
- width:100%;justify-self:center;
-}
-.memory:nth-child(5) img{height:290px}
+.photo-card h3{font-size:22px;margin:16px 5px 4px}
+.photo-card p{font-size:13px;margin-bottom:8px}
+.photo-card:last-child{grid-column:1/-1;max-width:440px;width:100%;justify-self:center}
 
-/* LOVE LETTER */
-.letter-section{background:#fffdf5}
+/* LETTER */
 .letter{
- max-width:700px;margin:auto;padding:35px;
- background:white;border:1px solid #f1dfaa;
- border-radius:25px;
- box-shadow:0 15px 45px #84601a12;
- position:relative;
+  max-width:760px;margin:40px auto;
+  padding:clamp(25px,6vw,55px);
+  background:#fffdf7;border-radius:8px 25px 8px 25px;
+  border:1px solid #ecdba9;
+  box-shadow:0 18px 50px #96752a17;
+  text-align:left;position:relative;
 }
 .letter:before{
- content:"🐣";position:absolute;
- right:20px;top:-27px;font-size:38px;
+  content:'💌';position:absolute;right:25px;top:20px;font-size:30px;
 }
-.letter h3{
- font:italic 600 30px 'Playfair Display';
- margin-bottom:20px;
-}
-.letter p{
- font-size:14px;line-height:2.3;
- color:#806c4c;margin:12px 0;
-}
-.letter .end{
- font:700 23px 'Dancing Script';
- color:#b17d10;margin-top:25px;
-}
+.letter h3{font-size:30px;margin-bottom:20px}
+.letter p{margin-bottom:15px}
 
-/* FUN SECTION */
-.fun-section{background:#fff0bd}
-.fun-grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:15px;max-width:800px;margin:auto;
+/* REPORT */
+.report-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:16px;max-width:800px;margin:40px auto;
 }
-.fun-card{
- background:#fffdf3;padding:25px 15px;
- border:1px solid #f3df9f;border-radius:23px;
- transition:.3s;
-}
-.fun-card:hover{transform:translateY(-6px) rotate(1deg)}
-.fun-card .icon{font-size:32px}
-.fun-card h3{
- font:600 19px 'Playfair Display';margin:12px 0;
-}
-.fun-card p{font-size:12px;line-height:1.9;color:#927a4c}
+.report-card{text-align:left}
+.report-card .emoji{font-size:32px}
+.report-card h3{font-size:23px;margin:10px 0 5px}
 
-/* KINDER JOY SECTION */
-.kinder-section{
- background:linear-gradient(145deg,#fff6d9,#ffe69a);
- overflow:hidden;text-align:center;
+/* KINDER */
+.kinder-area{max-width:650px;margin:40px auto}
+.egg{
+  width:140px;height:190px;margin:30px auto;
+  border-radius:70px 70px 55px 55px;
+  background:linear-gradient(#fff 0 49%,#ffcf39 50% 100%);
+  border:4px solid #f1b62e;
+  box-shadow:0 18px 35px #b18b2b33;
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;animation:bob 2.5s infinite;
 }
-.kinder-card{
- max-width:700px;margin:auto;
- padding:35px 23px;
- background:#fffdf5;
- border:1px solid #efdb9d;
- border-radius:30px;
- box-shadow:0 15px 45px #a77d241c;
+#kinderMessage{
+  display:none;margin-top:25px;
+  animation:appear .6s ease;
 }
-.kinder-egg{
- width:145px;height:190px;margin:10px auto 25px;
- position:relative;cursor:pointer;
- animation:eggFloat 2.5s infinite ease-in-out;
- transition:.3s;
-}
-@keyframes eggFloat{
- 0%,100%{transform:translateY(0) rotate(-3deg)}
- 50%{transform:translateY(-12px) rotate(3deg)}
-}
-.egg-top{
- height:95px;width:145px;
- background:linear-gradient(145deg,#fff,#f8e9d0);
- border-radius:85px 85px 12px 12px;
- border:2px solid #e9d4b0;
- position:absolute;top:0;
-}
-.egg-top:after{
- content:"KINDER";position:absolute;
- top:37px;left:0;right:0;
- font-size:19px;font-weight:800;
- color:#e34130;letter-spacing:-1px;
-}
-.egg-bottom{
- position:absolute;bottom:0;
- height:96px;width:145px;
- background:linear-gradient(145deg,#ffcf43,#ffb52b);
- border-radius:12px 12px 85px 85px;
- border:2px solid #edb52f;
-}
-.egg-bottom:after{
- content:"JOY";position:absolute;
- top:30px;left:0;right:0;
- font-size:24px;font-weight:800;color:#fff;
-}
-.egg-line{
- position:absolute;top:91px;left:0;
- width:100%;height:7px;
- background:#d9a742;z-index:2;
-}
-.kinder-card h3{
- font:600 30px 'Playfair Display';
- color:#704a09;margin:12px 0;
-}
-.kinder-card p{
- font-size:13px;line-height:2;
- color:#927b4e;max-width:480px;margin:12px auto;
-}
-.kinder-button{
- border:0;background:#654400;color:white;
- border-radius:40px;padding:15px 27px;
- font-size:12px;font-weight:800;margin-top:15px;
- box-shadow:0 8px 20px #79560029;
- transition:.3s;
-}
-.kinder-button:hover{transform:scale(1.06)}
-.kinder-reveal{
- display:none;margin:25px auto 0;
- padding:23px;background:#fff4c7;
- border-radius:20px;
- animation:reveal .6s ease;
-}
-.kinder-reveal.show{display:block}
-.kinder-reveal .gift{font-size:45px}
-.kinder-reveal h4{
- font:italic 600 25px 'Playfair Display';
- margin:10px;color:#a16e0b;
-}
-.kinder-reveal p{font-size:13px}
-@keyframes reveal{
- from{opacity:0;transform:translateY(20px) scale(.9)}
- to{opacity:1;transform:translateY(0) scale(1)}
-}
+#kinderMessage.show{display:block}
 
-/* SPECIAL */
-.special-section{background:#fffdf5;text-align:center}
-.special-box{
- max-width:700px;margin:auto;padding:35px 25px;
- border-radius:30px;
- background:linear-gradient(140deg,#ffedb1,#fff7dc);
- border:1px solid #efd68b;
+/* REMINDER */
+.reminder{
+  max-width:700px;margin:35px auto;
+  background:linear-gradient(135deg,#fff0b6,#fffaf0);
+  padding:40px 25px;border-radius:30px;
 }
-.special-box .big{font-size:50px}
-.special-box h3{
- font:600 31px 'Playfair Display';margin:15px;
-}
-.special-box p{
- font-size:13px;line-height:2;color:#816b3f;
-}
+.reminder .flower{font-size:40px}
 
-/* FINAL QUESTION */
-.question-section{
- min-height:650px;text-align:center;
- overflow:hidden;
- background:linear-gradient(145deg,#ffe89b,#ffcf4c);
- display:flex;align-items:center;justify-content:center;
+/* QUESTION */
+.question-area{max-width:700px;margin:35px auto}
+.question-buttons{
+  display:flex;justify-content:center;gap:15px;
+  flex-wrap:wrap;margin:30px 0;
 }
-.question-box{width:100%;max-width:750px}
-.question-box .emoji{
- font-size:65px;animation:hop 2s infinite;
-}
-.question-box h2{
- font:700 clamp(39px,9vw,75px) 'Playfair Display';
- color:#654200;margin:22px 0;
-}
-.question-box h2 em{color:white}
-.question-box .hint{
- font-size:13px;color:#84601d;margin-bottom:30px;
-}
-.play-area{
- width:100%;height:260px;position:relative;
- margin:20px auto 0;border-radius:28px;
- background:#ffffff4a;border:1px dashed #c99c34;
- overflow:hidden;
- touch-action:pan-y;
-}
-.answer{
- position:absolute;
- border:0;padding:16px 30px;
- border-radius:40px;font-weight:800;
- font-size:14px;white-space:nowrap;
- box-shadow:0 8px 20px #79500022;
-}
-#yes{
- left:33%;top:50%;
- transform:translate(-50%,-50%);
- background:#fff;color:#89600d;z-index:2;
- transition:transform .2s;
-}
-#yes:hover{transform:translate(-50%,-50%) scale(1.1)}
-#no{
- left:70%;top:50%;
- transform:translate(-50%,-50%);
- background:#634400;color:white;
- z-index:3;
- transition:left .16s ease,top .16s ease;
-}
-.result{
- display:none;margin:25px auto 0;
- font:600 clamp(25px,6vw,39px) 'Playfair Display';
- color:#674500;line-height:1.5;
- animation:reveal .7s;
-}
-.result span{font-family:'DM Sans';font-size:35px}
+#yesMessage{display:none}
+#yesMessage.show{display:block;animation:appear .6s ease}
+.no-wrap{position:relative;min-width:110px}
+#noBtn{background:#fff;border:1px solid #e8d9b2;color:#725c30}
+.final-heart{font-size:45px;margin:20px}
 
 /* FOOTER */
 footer{
- text-align:center;background:#fff9e9;
- padding:40px 15px;color:#92733a;
+  padding:65px 20px;text-align:center;
+  background:#fff0c5;
 }
-footer .footer-emoji{font-size:36px}
-footer h3{
- font:italic 600 27px 'Playfair Display';margin:12px;
-}
-footer p{font-size:11px;line-height:2}
+footer h2{font-size:35px;margin:12px 0}
+footer p{font-size:13px}
+.reveal{opacity:0;transform:translateY(25px);transition:.8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
 
-/* FLOATING EMOJIS */
-.float{
- position:fixed;bottom:-50px;z-index:20;
- pointer-events:none;animation:floatup linear forwards;
-}
-@keyframes floatup{
- to{transform:translateY(-115vh) rotate(300deg);opacity:0}
-}
-
-/* MOBILE */
-@media(max-width:500px){
- section{padding:70px 17px}
- .gallery{gap:11px}
- .memory img{height:180px}
- .memory:nth-child(5) img{height:220px}
- .fun-grid{gap:10px}
- .fun-card{padding:20px 10px}
- .letter{padding:27px 21px}
- .play-area{height:260px}
- .kinder-card{padding:30px 15px}
+@media(max-width:600px){
+  section{padding:70px 6%}
+  .gallery{gap:12px}
+  .photo-card{padding:8px}
+  .photo-card img{height:230px}
+  .photo-card h3{font-size:17px}
+  .photo-card p{font-size:11px}
+  .report-grid{grid-template-columns:1fr}
+  .hero h1{letter-spacing:-2px}
+  .music-btn{top:10px;right:10px;padding:10px 13px}
 }
 @media(prefers-reduced-motion:reduce){
- *,*:before,*:after{
-  scroll-behavior:auto!important;
-  animation:none!important;transition:none!important;
- }
+  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 </style>
 </head>
 
 <body>
 
+<audio id="bgMusic" src="music.mp3" loop preload="none"></audio>
+
 <!-- INTRO -->
 <div id="intro">
- <div class="intro-chick">🐣🛐</div>
- <h1>Devi Ji...</h1>
- <p>A LITTLE WORLD IS WAITING FOR YOU 💛</p>
- <button class="intro-btn" onclick="enterSite()">
-  OPEN MY SURPRISE ✨
- </button>
+  <div class="intro-box">
+    <span class="chick">🐣🛐</span>
+    <div class="eyebrow">A LITTLE WORLD IS WAITING FOR YOU 💛</div>
+    <h1 class="intro-title">Devi <span>Ji...</span></h1>
+    <p>Some surprises are made with flowers. This one is made with smiles, sunshine and a little madness. 🌻</p>
+    <div class="intro-buttons">
+      <button class="btn" id="enterBtn" type="button">OPEN MY SURPRISE ✨</button>
+      <button class="btn" id="introMusicBtn" type="button">🎵 PLAY MUSIC</button>
+    </div>
+  </div>
 </div>
 
-<!-- MUSIC -->
-<audio id="music" loop preload="none">
- <source src="music.mp3" type="audio/mpeg">
-</audio>
-
-<button class="music" id="musicBtn" onclick="toggleMusic()">
- 🎵 PLAY MUSIC
-</button>
+<button class="music-btn" id="musicBtn" type="button">🎵 PLAY MUSIC</button>
 
 <!-- HERO -->
-<header class="hero">
- <div class="hero-content">
-  <div class="top-label">A LITTLE WORLD OF HAPPINESS</div>
-  <span class="big-chick">🐣🛐</span>
-
-  <h1>NUPUR <span>PANDEY.</span></h1>
-
-  <p class="subtitle">
-   Not just a name...<br>
-   A whole little universe of smiles,
-   sunshine and cuteness. 💛
-  </p>
-
-  <div class="signature">Our favourite Devi Ji 🌼</div>
-
-  <a href="#about" class="btn" style="margin-top:30px">
-   ENTER HER WORLD ↘
-  </a>
- </div>
- <div class="scroll">SCROLL TO EXPLORE ↓</div>
+<header class="hero" id="home">
+  <div class="hero-content">
+    <span class="chick">🐣🛐</span>
+    <div class="eyebrow">A LITTLE WORLD OF HAPPINESS</div>
+    <h1>NUPUR <span>PANDEY.</span></h1>
+    <p>Not just a name... A whole little universe of smiles, sunshine and cuteness. 💛</p>
+    <span class="pill">OUR FAVOURITE DEVI JI 🌼</span>
+    <div style="margin-top:30px">
+      <a href="#girl" class="btn" style="text-decoration:none">ENTER HER WORLD ↘</a>
+    </div>
+    <div class="scroll-note">SCROLL TO EXPLORE ↓</div>
+  </div>
 </header>
 
-<!-- ABOUT -->
-<section class="about-section" id="about">
- <div class="container">
-  <div class="heading">
-   <div class="tag">CHAPTER 01 · THE GIRL</div>
-   <h2>Oh, Hello <em>Devi Ji!</em></h2>
-   <p>Some people are just a little more special. 🐣</p>
+<!-- CHAPTER 1 -->
+<section class="chapter" id="girl">
+  <div class="reveal">
+    <div class="chapter-number">CHAPTER 01 · THE GIRL</div>
+    <h2 class="heading">Oh, Hello <span class="gold">Devi Ji!</span></h2>
+    <p class="subheading">Some people are just a little more special. 🐣</p>
   </div>
-
-  <div class="about-card">
-   <div class="symbol">🌻</div>
-   <h3>A little sunshine called Nupur</h3>
-   <p>
-    Welcome to your own little happy place,
-    <span class="gold">Devi Ji</span>.
-    <br><br>
-    This tiny corner of the internet is filled with
-    golden sunshine, beautiful memories, random
-    smiles and unlimited cuteness.
-    <br><br>
-    Because someone like you deserves something
-    a little more magical than ordinary. 💛
-   </p>
-   <div style="font-size:32px;margin-top:20px">🐣🛐</div>
+  <div class="soft-card sunshine-card reveal">
+    <div class="sunflower">🌻</div>
+    <h3>A little sunshine called Nupur</h3>
+    <p>Welcome to your own little happy place, Devi Ji. This tiny corner of the internet is filled with golden sunshine, beautiful memories, random smiles and unlimited cuteness. Because someone like you deserves something a little more magical than ordinary. 💛</p>
+    <div style="font-size:30px;margin-top:20px">🐣🛐</div>
   </div>
- </div>
 </section>
 
-<!-- GALLERY -->
-<section class="gallery-section" id="memories">
- <div class="container">
-  <div class="heading">
-   <div class="tag">CHAPTER 02 · THE MEMORIES</div>
-   <h2>Little Miss <em>Sunshine</em></h2>
-   <p>Five pictures, infinite reasons to smile. 📸</p>
+<!-- CHAPTER 2 -->
+<section class="chapter" id="memories" style="background:#fff4d2">
+  <div class="reveal">
+    <div class="chapter-number">CHAPTER 02 · THE MEMORIES</div>
+    <h2 class="heading">Little Miss <span class="gold">Sunshine</span></h2>
+    <p class="subheading">Five pictures, infinite reasons to smile. 📸</p>
   </div>
-
   <div class="gallery">
-   <div class="memory">
-    <img src="girl1.jpg" alt="Nupur memory 1">
-    <p>Golden Girl 🌻</p>
-    <small>Too pretty to ignore</small>
-   </div>
-
-   <div class="memory">
-    <img src="girl2.jpg" alt="Nupur memory 2">
-    <p>Cutie Alert 🐣</p>
-    <small>Warning: Excess cuteness</small>
-   </div>
-
-   <div class="memory">
-    <img src="girl3.jpg" alt="Nupur memory 3">
-    <p>Little Sunshine ✨</p>
-    <small>Made of golden moments</small>
-   </div>
-
-   <div class="memory">
-    <img src="girl4.jpg" alt="Nupur memory 4">
-    <p>Pretty Devi Ji 🛐</p>
-    <small>Simply unforgettable</small>
-   </div>
-
-   <div class="memory">
-    <img src="girl5.jpg" alt="Nupur memory 5">
-    <p>Favourite Human 💛</p>
-    <small>One of a kind</small>
-   </div>
+    <div class="photo-card reveal">
+      <img src="girl1.jpg" alt="Nupur memory 1" loading="lazy">
+      <h3>Golden Girl 🌻</h3><p>Too pretty to ignore</p>
+    </div>
+    <div class="photo-card reveal">
+      <img src="girl2.jpg" alt="Nupur memory 2" loading="lazy">
+      <h3>Cutie Alert 🐣</h3><p>Warning: Excess cuteness</p>
+    </div>
+    <div class="photo-card reveal">
+      <img src="girl3.jpg" alt="Nupur memory 3" loading="lazy">
+      <h3>Little Sunshine ✨</h3><p>Made of golden moments</p>
+    </div>
+    <div class="photo-card reveal">
+      <img src="girl4.jpg" alt="Nupur memory 4" loading="lazy">
+      <h3>Pretty Devi Ji 🛐</h3><p>Simply unforgettable</p>
+    </div>
+    <div class="photo-card reveal">
+      <img src="girl5.jpg" alt="Nupur memory 5" loading="lazy">
+      <h3>Favourite Human 💛</h3><p>One of a kind</p>
+    </div>
   </div>
- </div>
 </section>
 
-<!-- LETTER -->
-<section class="letter-section">
- <div class="container">
-  <div class="heading">
-   <div class="tag">CHAPTER 03 · A LITTLE LETTER</div>
-   <h2>Something <em>For You</em> 💌</h2>
-   <p>Read this with your cutest smile.</p>
+<!-- CHAPTER 3 -->
+<section class="chapter">
+  <div class="reveal">
+    <div class="chapter-number">CHAPTER 03 · A LITTLE LETTER</div>
+    <h2 class="heading">Something For <span class="gold">You</span> 💌</h2>
+    <p class="subheading">Read this with your cutest smile.</p>
   </div>
-
-  <div class="letter">
-   <h3>Dear Devi Ji,</h3>
-
-   <p>
-    You know what makes someone special?
-    It's not just their smile or their beautiful face.
-    It's the happiness they bring without even trying.
-   </p>
-
-   <p>
-    Your little silly moments, your cute expressions,
-    your random talks and even your nakhre...
-    somehow all of it makes you YOU.
-   </p>
-
-   <p>
-    Never stop being this adorable.
-    Never stop smiling.
-    And never forget how precious you are.
-   </p>
-
-   <p>
-    Life should always give you reasons to smile,
-    flowers to admire and endless happiness to collect.
-   </p>
-
-   <div class="end">Stay blessed, Devi Ji. 🐣🛐</div>
+  <div class="letter reveal">
+    <h3>Dear Devi Ji,</h3>
+    <p>You know what makes someone special? It's not just their smile or their beautiful face. It's the happiness they bring without even trying.</p>
+    <p>Your little silly moments, your cute expressions, your random talks and even your nakhre... somehow all of it makes you YOU.</p>
+    <p>Never stop being this adorable. Never stop smiling. And never forget how precious you are.</p>
+    <p>Life should always give you reasons to smile, flowers to admire and endless happiness to collect.</p>
+    <p><b>Stay blessed, Devi Ji. 🐣🛐</b></p>
   </div>
- </div>
 </section>
 
-<!-- FUN -->
-<section class="fun-section">
- <div class="container">
-  <div class="heading">
-   <div class="tag">CHAPTER 04 · SECRET REPORT</div>
-   <h2>Devi Ji's <em>Official Report</em> 😂</h2>
-   <p>Some highly confidential information...</p>
+<!-- CHAPTER 4 -->
+<section class="chapter" style="background:#fff4d2">
+  <div class="reveal">
+    <div class="chapter-number">CHAPTER 04 · SECRET REPORT</div>
+    <h2 class="heading">Devi Ji's Official <span class="gold">Report</span> 😂</h2>
+    <p class="subheading">Some highly confidential information...</p>
   </div>
-
-  <div class="fun-grid">
-   <div class="fun-card">
-    <div class="icon">🐣</div>
-    <h3>Cuteness Level</h3>
-    <p>9999+ out of 10.<br>Calculator also gave up.</p>
-   </div>
-
-   <div class="fun-card">
-    <div class="icon">👑</div>
-    <h3>Royal Behaviour</h3>
-    <p>Queen treatment required.<br>No negotiations allowed.</p>
-   </div>
-
-   <div class="fun-card">
-    <div class="icon">🤭</div>
-    <h3>Nakhre Department</h3>
-    <p>Unlimited subscription.<br>Lifetime validity!</p>
-   </div>
-
-   <div class="fun-card">
-    <div class="icon">🛐</div>
-    <h3>Devi Ji Status</h3>
-    <p>Officially too precious.<br>Handle with extra care.</p>
-   </div>
+  <div class="report-grid">
+    <div class="soft-card report-card reveal">
+      <div class="emoji">🐣</div><h3>Cuteness Level</h3>
+      <p>9999+ out of 10. Calculator also gave up.</p>
+    </div>
+    <div class="soft-card report-card reveal">
+      <div class="emoji">👑</div><h3>Royal Behaviour</h3>
+      <p>Queen treatment required. No negotiations allowed.</p>
+    </div>
+    <div class="soft-card report-card reveal">
+      <div class="emoji">🤭</div><h3>Nakhre Department</h3>
+      <p>Unlimited subscription. Lifetime validity!</p>
+    </div>
+    <div class="soft-card report-card reveal">
+      <div class="emoji">🛐</div><h3>Devi Ji Status</h3>
+      <p>Officially too precious. Handle with extra care.</p>
+    </div>
   </div>
- </div>
 </section>
 
-<!-- KINDER JOY -->
-<section class="kinder-section">
- <div class="container">
-  <div class="heading">
-   <div class="tag">CHAPTER 05 · HER FAVOURITE THING</div>
-   <h2>The Kinder Joy <em>Queen!</em> 🍫</h2>
-   <p>We found your weakness, Devi Ji. 😂</p>
+<!-- CHAPTER 5 -->
+<section class="chapter">
+  <div class="reveal">
+    <div class="chapter-number">CHAPTER 05 · HER FAVOURITE THING</div>
+    <h2 class="heading">The Kinder Joy <span class="gold">Queen!</span> 🍫</h2>
+    <p class="subheading">We found your weakness, Devi Ji. 😂</p>
   </div>
-
-  <div class="kinder-card">
-   <div class="kinder-egg" onclick="openKinder()" role="button" aria-label="Open Kinder Joy surprise">
-    <div class="egg-top"></div>
-    <div class="egg-line"></div>
-    <div class="egg-bottom"></div>
-   </div>
-
-   <h3>Special Gift For You! 🎁</h3>
-
-   <p>
-    Suna hai Devi Ji ko Kinder Joy bahut pasand hai...
-    Toh ek chhota sa virtual gift toh banta hai! 🐣
-   </p>
-
-   <button class="kinder-button" onclick="openKinder()">
-    OPEN YOUR KINDER JOY 🥚
-   </button>
-
-   <div class="kinder-reveal" id="kinderReveal">
-    <div class="gift">🍫🐣💛</div>
-    <h4>Surprise, Devi Ji!</h4>
-    <p>
-     Aapki smile ke saamne duniya ke saare Kinder Joy
-     bhi fail hain! 🥹
-     <br><br>
-     Lekin phir bhi... ek Kinder Joy toh banta hai!
-     🤭🛐
-    </p>
-   </div>
+  <div class="kinder-area soft-card reveal">
+    <h3 style="font-size:27px">Special Gift For You! 🎁</h3>
+    <p style="margin-top:10px">Suna hai Devi Ji ko Kinder Joy bahut pasand hai... Toh ek chhota sa virtual gift toh banta hai! 🐣</p>
+    <div class="egg">🥚</div>
+    <button class="btn" id="kinderBtn" type="button">OPEN YOUR KINDER JOY 🥚</button>
+    <div id="kinderMessage">
+      <div style="font-size:45px;margin:20px">🍫🐣💛</div>
+      <h3>Surprise, Devi Ji!</h3>
+      <p style="margin-top:10px">Aapki smile ke saamne duniya ke saare Kinder Joy bhi fail hain! 🥹 Lekin phir bhi... ek Kinder Joy toh banta hai! 🤭🛐</p>
+    </div>
   </div>
- </div>
 </section>
 
-<!-- SPECIAL REMINDER -->
-<section class="special-section">
- <div class="container">
-  <div class="heading">
-   <div class="tag">CHAPTER 06 · A SMALL REMINDER</div>
-   <h2>Hey, <em>Beautiful Soul!</em></h2>
+<!-- CHAPTER 6 -->
+<section class="chapter" style="background:#fff4d2">
+  <div class="reveal">
+    <div class="chapter-number">CHAPTER 06 · A SMALL REMINDER</div>
+    <h2 class="heading">Hey, <span class="gold">Beautiful Soul!</span></h2>
   </div>
-
-  <div class="special-box">
-   <div class="big">🌼🐣</div>
-   <h3>Just Keep Smiling!</h3>
-   <p>
-    On your happy days, smile a little extra.<br>
-    On your difficult days, remember you are loved.<br>
-    And on ordinary days... just be your adorable self.
-    <br><br>
-    Sending you unlimited sunshine and virtual hugs. 💛
-   </p>
+  <div class="reminder reveal">
+    <div class="flower">🌼🐣</div>
+    <h3 style="font-size:30px;margin:15px 0">Just Keep Smiling!</h3>
+    <p>On your happy days, smile a little extra.</p>
+    <p>On your difficult days, remember you are loved.</p>
+    <p>And on ordinary days... just be your adorable self.</p>
+    <p style="margin-top:15px">Sending you unlimited sunshine and virtual hugs. 💛</p>
   </div>
- </div>
 </section>
 
 <!-- FINAL QUESTION -->
-<section class="question-section" id="question">
- <div class="question-box">
-  <div class="tag">THE MOST IMPORTANT QUESTION</div>
-  <div class="emoji">🐣🛐</div>
-
-  <h2>Do You <em>Love Me?</em></h2>
-  <p class="hint">Think carefully, Devi Ji... 🤭💛</p>
-
-  <div class="play-area" id="playArea">
-   <button class="answer" id="yes" onclick="sayYes()">
-    YES! 💛
-   </button>
-
-   <button class="answer" id="no">
-    NO 🙄
-   </button>
+<section class="chapter">
+  <div class="reveal">
+    <div class="chapter-number">THE MOST IMPORTANT QUESTION</div>
+    <div style="font-size:45px;margin:15px">🐣🛐</div>
+    <h2 class="heading">Do You <span class="gold">Love Me?</span></h2>
+    <p class="subheading">Think carefully, Devi Ji... 🤭💛</p>
   </div>
-
-  <div class="result" id="result">
-   I KNEW ITTT! 🥹💛
-   <br>
-   <span>🐣🛐💛</span>
-   <div style="font:500 13px 'DM Sans';margin-top:15px">
-    Ab ek pyaari si smile bhi de do, Devi Ji! 🌻
-   </div>
+  <div class="question-area reveal">
+    <div class="question-buttons">
+      <button class="btn" id="yesBtn" type="button">YES! 💛</button>
+      <div class="no-wrap">
+        <button class="btn" id="noBtn" type="button">NO 🙄</button>
+      </div>
+    </div>
+    <div id="yesMessage" class="soft-card">
+      <div class="final-heart">💛🥹🌻</div>
+      <h2 style="font-size:35px">I KNEW ITTT!</h2>
+      <p style="margin-top:12px">Ab ek pyaari si smile bhi de do, Devi Ji! 🌻</p>
+      <div style="font-size:35px;margin-top:15px">🐣🛐💛</div>
+    </div>
   </div>
- </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
- <div class="footer-emoji">🐣🛐💛</div>
- <h3>For Our Favourite Devi Ji</h3>
- <p>
-  A little website, a little madness,<br>
-  and a whole lot of happiness.
-  <br><br>
-  KEEP SMILING, NUPUR PANDEY. 🌻
- </p>
+  <div style="font-size:40px">🐣🌻</div>
+  <h2>For Our Favourite <span class="gold">Devi Ji</span></h2>
+  <p>A little website, a little madness,<br>and a whole lot of happiness.</p>
+  <p style="margin-top:20px;font-weight:800;letter-spacing:2px">KEEP SMILING, NUPUR PANDEY. 💛</p>
 </footer>
 
 <script>
-// INTRO SCREEN
-function enterSite(){
- document.getElementById('intro').classList.add('hide');
-}
+(function () {
+  "use strict";
 
-// BACKGROUND MUSIC
-let isPlaying=false;
+  const intro = document.getElementById("intro");
+  const enterBtn = document.getElementById("enterBtn");
+  const music = document.getElementById("bgMusic");
+  const musicBtn = document.getElementById("musicBtn");
+  const introMusicBtn = document.getElementById("introMusicBtn");
 
-async function toggleMusic(){
- const audio=document.getElementById('music');
- const btn=document.getElementById('musicBtn');
-
- if(!isPlaying){
-  try{
-   await audio.play();
-   isPlaying=true;
-   btn.textContent='⏸ PAUSE MUSIC';
-   btn.classList.add('playing');
-  }catch(e){
-   alert('Please upload music.mp3 in your GitHub repository.');
+  // INTRO BUTTON: direct and reliable click handler
+  function enterSite() {
+    intro.classList.add("hide");
+    document.body.style.overflowY = "auto";
+    window.scrollTo({top: 0, behavior: "smooth"});
   }
- }else{
-  audio.pause();
-  isPlaying=false;
-  btn.textContent='🎵 PLAY MUSIC';
-  btn.classList.remove('playing');
- }
-}
 
-// FLOATING EMOJIS
-const symbols=['🐣','🛐','💛','🌼','✨','💕','🌻'];
+  enterBtn.addEventListener("click", enterSite);
 
-function floatingEmoji(){
- const el=document.createElement('div');
- el.className='float';
- el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
- el.style.left=Math.random()*100+'vw';
- el.style.fontSize=(16+Math.random()*22)+'px';
- el.style.animationDuration=(6+Math.random()*6)+'s';
+  // MUSIC
+  async function toggleMusic() {
+    if (music.paused) {
+      try {
+        await music.play();
+        musicBtn.textContent = "⏸ PAUSE MUSIC";
+        introMusicBtn.textContent = "⏸ PAUSE MUSIC";
+      } catch (error) {
+        alert("Music play nahi ho paaya. Check karo music.mp3 GitHub par upload hai ya nahi.");
+      }
+    } else {
+      music.pause();
+      musicBtn.textContent = "🎵 PLAY MUSIC";
+      introMusicBtn.textContent = "🎵 PLAY MUSIC";
+    }
+  }
 
- document.body.appendChild(el);
- setTimeout(()=>el.remove(),13000);
-}
+  musicBtn.addEventListener("click", toggleMusic);
+  introMusicBtn.addEventListener("click", toggleMusic);
 
-setInterval(floatingEmoji,750);
+  music.addEventListener("ended", function () {
+    musicBtn.textContent = "🎵 PLAY MUSIC";
+    introMusicBtn.textContent = "🎵 PLAY MUSIC";
+  });
 
-// KINDER JOY SURPRISE
-function openKinder(){
- const box=document.getElementById('kinderReveal');
- box.classList.add('show');
+  // KINDER JOY SURPRISE
+  const kinderBtn = document.getElementById("kinderBtn");
+  const kinderMessage = document.getElementById("kinderMessage");
 
- box.scrollIntoView({
-  behavior:'smooth',
-  block:'nearest'
- });
+  kinderBtn.addEventListener("click", function () {
+    kinderMessage.classList.toggle("show");
+    kinderBtn.textContent = kinderMessage.classList.contains("show")
+      ? "SURPRISE OPENED 💛"
+      : "OPEN YOUR KINDER JOY 🥚";
+  });
 
- for(let i=0;i<8;i++){
-  setTimeout(floatingEmoji,i*100);
- }
-}
+  // YES BUTTON
+  document.getElementById("yesBtn").addEventListener("click", function () {
+    document.getElementById("yesMessage").classList.add("show");
+    document.getElementById("yesMessage").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  });
 
-// NO BUTTON RUNAWAY
-const noBtn=document.getElementById('no');
-const arena=document.getElementById('playArea');
+  // NO BUTTON
+  const noBtn = document.getElementById("noBtn");
+  const noWrap = document.querySelector(".no-wrap");
 
-let lastPosition={x:70,y:50};
+  function moveNoButton() {
+    const area = document.querySelector(".question-buttons");
+    const maxX = Math.max(0, area.clientWidth - noBtn.offsetWidth - 10);
+    const maxY = 100;
+    noBtn.style.position = "relative";
+    noBtn.style.left = (Math.random() * maxX - maxX / 2) + "px";
+    noBtn.style.top = (Math.random() * maxY - maxY / 2) + "px";
+  }
 
-function moveNo(){
- const area=arena.getBoundingClientRect();
- const btn=noBtn.getBoun
+  noBtn.addEventListener("pointerenter", moveNoButton);
+  noBtn.addEventListener("click", function (event) {
+    event.preventDefault();
+    moveNoButton();
+  });
+
+  // SCROLL REVEAL
+  const revealItems = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+
+    revealItems.forEach(function (item) {
+      observer.observe(item);
+    });
+  } else {
+    revealItems.forEach(function (item) {
+      item.classList.add("visible");
+    });
+  }
+
+  // FLOATING EMOJIS
+  const emojis = ["🐣", "💛", "🌻", "✨", "🌼"];
+  function createFloat() {
+    const item = document.createElement("div");
+    item.className = "floating";
+    item.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (16 + Math.random() * 17) + "px";
+    item.style.animationDuration = (7 + Math.random() * 6) + "s";
+    document.body.appendChild(item);
+    setTimeout(function () { item.remove(); }, 14000);
+  }
+
+  setInterval(createFloat, 1300);
+
+})();
+</script>
+
+</body>
+</html>
